@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="limeGrad" x1="14" y1="8" x2="86" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C6F277" />
+      <stop offset="100%" stop-color="#5DB81E" />
+    </linearGradient>
+    <clipPath id="topFace">
+      <polygon points="50,14 82,32 50,50 18,32" />
+    </clipPath>
+    <clipPath id="leftFace">
+      <polygon points="18,34 48,51 48,87 18,70" />
+    </clipPath>
+    <clipPath id="rightFace">
+      <polygon points="52,51 82,34 82,70 52,87" />
+    </clipPath>
+  </defs>
+
+  <rect width="100" height="100" rx="22" fill="#171A18" />
+  <rect x="1.5" y="1.5" width="97" height="97" rx="20.5" stroke="#2E362E" stroke-width="3" />
+
+  <!-- Top face: diagonal ascending stripes -->
+  <g clip-path="url(#topFace)" stroke="url(#limeGrad)" stroke-width="3.6" stroke-linecap="square">
+    <line x1="12" y1="38" x2="62" y2="10" />
+    <line x1="18" y1="43" x2="68" y2="15" />
+    <line x1="24" y1="48" x2="74" y2="20" />
+    <line x1="30" y1="53" x2="80" y2="25" />
+    <line x1="36" y1="58" x2="86" y2="30" />
+    <line x1="42" y1="63" x2="92" y2="35" />
+  </g>
+
+  <!-- Left face: vertical stripes -->
+  <g clip-path="url(#leftFace)" stroke="url(#limeGrad)" stroke-width="3.6" stroke-linecap="square">
+    <line x1="20" y1="30" x2="20" y2="90" />
+    <line x1="26" y1="30" x2="26" y2="90" />
+    <line x1="32" y1="30" x2="32" y2="90" />
+    <line x1="38" y1="30" x2="38" y2="90" />
+    <line x1="44" y1="30" x2="44" y2="90" />
+  </g>
+
+  <!-- Right face: diagonal parallel stripes -->
+  <g clip-path="url(#rightFace)" stroke="url(#limeGrad)" stroke-width="3.6" stroke-linecap="square">
+    <line x1="48" y1="54" x2="88" y2="31" />
+    <line x1="48" y1="61" x2="88" y2="38" />
+    <line x1="48" y1="68" x2="88" y2="45" />
+    <line x1="48" y1="75" x2="88" y2="52" />
+    <line x1="48" y1="82" x2="88" y2="59" />
+    <line x1="48" y1="89" x2="88" y2="66" />
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --bg-base: #171A18;
+  --bg-surface: #252B25;
+  --bg-elevated: #1E231F;
+  --border-subtle: #2E362E;
+  --accent-lime: #C6F277;
+  --accent-lime-hover: #D4F792;
+  --text-primary: #E8E9DF;
+  --text-muted: #929A8E;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle architectural dot/hairline backdrop */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 233, 223, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 233, 223, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(232, 233, 223, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Dark Graphite styling for React Flow Controls & MiniMap */
+.react-flow__controls {
+  background: #252B25 !important;
+  border: 1px solid #353E35 !important;
+  border-radius: 0.65rem !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+.react-flow__controls-button {
+  background: #252B25 !important;
+  border-bottom: 1px solid #353E35 !important;
+  fill: #E8E9DF !important;
+  color: #E8E9DF !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #2F372F !important;
+  fill: #C6F277 !important;
+}
+
+.react-flow__minimap {
+  background: #1E231F !important;
+  border: 1px solid #353E35 !important;
+  border-radius: 0.65rem !important;
+}
+
+.react-flow__attribution {
+  background: rgba(23, 26, 24, 0.75) !important;
+  color: #929A8E !important;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.5deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 2.8s linear infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4.5s ease-in-out infinite;
+}
