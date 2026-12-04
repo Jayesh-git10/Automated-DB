@@ -1,12 +1,25 @@
 import { AuthUser, clearAuth, getToken } from './auth';
 import { DatabaseSchema, TargetDbType } from './types';
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+function resolveApiBase(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured) {
+    const clean = configured.replace(/\/+$/, '');
+    return clean.endsWith('/api') ? clean : `${clean}/api`;
+  }
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1'
+  ) {
+    return 'https://automated-db.onrender.com/api';
+  }
+  return 'http://localhost:4000/api';
+}
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const token = getToken();
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${resolveApiBase()}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
